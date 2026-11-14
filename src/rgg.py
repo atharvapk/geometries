@@ -207,12 +207,22 @@ class RGGExporter:
 def launch_viewer(shape: TopoDS_Shape, title: str = "RGG Viewer") -> None:
     """Launch the OCC 3D viewer to display the shape."""
     try:
+        import sys
+
+        from OCC.Display.backend import load_backend
         from OCC.Display.SimpleGui import init_display
 
+        if sys.platform == "darwin" and load_backend() == "tk":
+            raise ImportError(
+                "The macOS viewer needs a Qt backend. Install it in the active "
+                "environment with: python -m pip install PyQt5==5.15.11"
+            )
+
         display, start_display, add_menu, add_function_to_menu = init_display(
-            size=(800, 600)
+            size=(800, 600),
+            background_gradient_color1=[40, 40, 45],
+            background_gradient_color2=[40, 40, 45],
         )
-        display.SetBackground(40, 40, 45)
         display.DisplayShape(shape, update=True)
         display.FitAll()
         start_display()

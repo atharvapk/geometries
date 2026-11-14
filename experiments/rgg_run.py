@@ -25,7 +25,7 @@ os.dup2(_devnull_fd, 2)
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from src.rgg import RGGConfig, RGGGenerator, RGGExporter, launch_viewer, _pick_shape_type
+from rgg import RGGConfig, RGGGenerator, RGGExporter, launch_viewer, _pick_shape_type
 
 
 def _restore_stdout():

@@ -13,6 +13,9 @@ conda create -n geometries python=3.9 -y
 conda install -n geometries -c conda-forge pythonocc-core -y
 conda activate geometries
 
+# Optional: Qt backend for the macOS 3D viewer
+python -m pip install PyQt5==5.15.11
+
 # Or via pip on supported platforms
 pip install -r requirements.txt
 ```
