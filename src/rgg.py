@@ -131,7 +131,10 @@ class RGGGenerator:
         return sphere
 
     def _make_cylinder(self, radius: float, height: float) -> TopoDS_Shape:
-        """Create a cylinder centered at the origin, aligned with Z axis."""
+        """Create a cylinder aligned with Z axis from z=0 to z=height.
+
+        The shape is translated to the origin by _center_shape() in generate().
+        """
         center = gp_Pnt(0, 0, 0)
         axis = gp_Ax2(center, gp_Dir(0, 0, 1))
         # BRepPrimAPI_MakeCylinder with axis creates from z=0 to z=height
