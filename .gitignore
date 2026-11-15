@@ -1,0 +1,4 @@
+/RGGoutputs/*
+!/RGGoutputs/.gitkeep
+/.venv/
+/.vscode/

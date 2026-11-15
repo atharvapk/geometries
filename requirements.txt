@@ -1,1 +1,3 @@
 pythonocc-core==7.9.0
+# Qt backend required by the macOS viewer.
+PyQt5==5.15.11; sys_platform == "darwin"
