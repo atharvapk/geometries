@@ -25,7 +25,14 @@ os.dup2(_devnull_fd, 2)
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from rgg import RGGConfig, RGGGenerator, RGGExporter, launch_viewer, _pick_shape_type
+from rgg import (
+    DEFAULT_OUTPUT_DIR,
+    RGGConfig,
+    RGGGenerator,
+    RGGExporter,
+    launch_viewer,
+    _pick_shape_type,
+)
 
 
 def _restore_stdout():
@@ -63,8 +70,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="RGGoutputs",
-        help="Output directory for STEP files (default: RGGoutputs)",
+        default=str(DEFAULT_OUTPUT_DIR),
+        help="Output directory for STEP files (default: rgg/RGGoutputs)",
     )
     return parser.parse_args()
 

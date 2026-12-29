@@ -23,6 +23,8 @@ from OCC.Core.STEPControl import STEPControl_Writer, STEPControl_AsIs
 from OCC.Core.Interface import Interface_Static
 
 
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "RGGoutputs"
+
 ShapeType = Literal["Box", "Sphere", "Cylinder"]
 
 
@@ -35,7 +37,7 @@ class RGGConfig:
     center: tuple[float, float, float] = (0.0, 0.0, 0.0)  # mm
     min_size: float = 1.0  # mm — minimum dimension
     export_format: Literal["STEP"] = "STEP"
-    output_dir: str = "RGGoutputs"
+    output_dir: Union[str, Path] = DEFAULT_OUTPUT_DIR
     launch_viewer: bool = False
 
 
